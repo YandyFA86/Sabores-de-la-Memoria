@@ -1,0 +1,1296 @@
+ <!DOCTYPE html>
+<html lang="es" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Yandy Felipe Acebal">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saberes de la Memoria</title>
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?
+family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400
+rel="stylesheet">
+  <!-- jsPDF local -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- 
+════════════════
+ CSS 
+════════════════
+ -->
+  <style>
+    :root {
+  --negro: #0e0b07;
+  --crema: #f5ede0;
+  --crema-oscuro: #e8d9c5;
+  --rojo: #b8341b;
+  --rojo-oscuro: #8c2714;
+  --dorado: #c9922a;
+  --dorado-claro: #e8b84b;
+  --verde: #2d5a27;
+  --cafe: #5c3d1e;
+  --gris: #6b6157;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+  background-color: var(--negro);
+  color: var(--crema);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  overflow-x: hidden;
+ }
+ /* ── TEXTURA DE FONDO ── */
+ body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+ }
+ /* ── PORTADA HERO ── */
+ .hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  border-bottom: 3px solid var(--dorado);
+  overflow: hidden;
+ }
+ .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,146,42,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184,52,27,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(45,90,39,0.10) 0%, transparent 60%);
+  pointer-events: none;
+ }
+ .hero-ornamento {
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+ }
+ .hero-linea {
+  width: 80px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 0 auto 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+ }
+ .hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--crema);
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.5s;
+ }
+ .hero h1 em {
+  font-style: italic;
+  color: var(--dorado-claro);
+  display: block;
+ }
+ .hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--crema-oscuro);
+  max-width: 500px;
+  margin: 1.5rem 0 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.8s;
+ }
+ .hero-banderas {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 1s;
+ }
+ 
+ .bandera-franja { height: 6px; border-radius: 3px; }
+ .f1 { width: 60px; background: #002A8F; }
+ .f2 { width: 60px; background: #FFFFFF; }
+ .f3 { width: 60px; background: #002A8F; }
+ .f4 { width: 60px; background: #FFFFFF; }
+ .f5 { width: 60px; background: #002A8F; }
+ .hero-nav {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 1rem;
+ justify-content: center;
+ opacity: 0;
+ animation: fadeUp 0.8s ease forwards 1.1s;
+ }
+ .hero-nav a {
+ font-family: 'Oswald', sans-serif;
+ font-size: 0.8rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--crema);
+ text-decoration: none;
+ border: 1px solid rgba(245,237,224,0.3);
+ padding: 0.6rem 1.4rem;
+ transition: all 0.3s ease;
+ }
+ .hero-nav a:hover {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--negro);
+ }
+ /* ── INTRODUCCIÓN EDITORIAL ── */
+ .intro {
+  max-width: 700px;
+  margin: 5rem auto;
+  padding: 0 2rem;
+  text-align: center;
+  position: relative;
+ }
+ .intro-numero {
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem;
+  font-weight: 900;
+  color: rgba(201,146,42,0.08);
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+  user-select: none;
+ }
+ .intro p {
+font-size: 1.05rem;
+ line-height: 1.9;
+ color: var(--crema-oscuro);
+ position: relative;
+ }
+ .intro p + p { margin-top: 1.2rem; }
+ .intro-cita {
+ font-family: 'Playfair Display', serif;
+ font-style: italic;
+ font-size: 1.5rem;
+ color: var(--dorado-claro);
+ border-left: 3px solid var(--dorado);
+ padding: 1rem 0 1rem 1.5rem;
+ text-align: left;
+ margin: 2.5rem 0;
+ }
+ /* ── SECCIÓN RECETA ── */
+ .receta-seccion {
+ padding: 5rem 1.5rem;
+ position: relative;
+ }
+ .receta-seccion:nth-child(odd) {
+ background: rgba(255,255,255,0.01);
+ }
+ .receta-seccion::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+ }
+ .receta-container {
+  max-width: 900px;
+  margin: 0 auto;
+ }
+ .receta-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 3rem;
+ }
+ .receta-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+ .receta-tag::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--dorado);
+  opacity: 0.4;
+  max-width: 60px;
+ }
+ .receta-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--crema);
+  margin-bottom: 0.8rem;
+ }
+ .receta-subtitulo {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gris);
+  margin-bottom: 1rem;
+ }
+ .receta-origen {
+  font-size: 0.85rem;
+  color: var(--gris);
+  line-height: 1.7;
+  max-width: 480px;
+ }
+ .receta-porciones-box {
+  text-align: center;
+  background: rgba(201,146,42,0.05);
+  border: 1px solid rgba(201,146,42,0.2);
+  padding: 1.5rem;
+  min-width: 140px;
+  flex-shrink: 0;
+ }
+ .porciones-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.8rem;
+  display: block;
+ }
+ .porciones-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: center;
+ }
+.btn-porcion {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--dorado);
+  color: var(--dorado);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-family: 'Oswald', sans-serif;
+  line-height: 1;
+ }
+ .btn-porcion:hover {
+  background: var(--dorado);
+  color: var(--negro);
+ }
+ .porcion-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--crema);
+  min-width: 2.5rem;
+  text-align: center;
+ }
+/* ── INGREDIENTES ── */
+ .receta-cuerpo {
+ display: grid;
+ grid-template-columns: 1fr 2fr;
+ gap: 3rem;
+ align-items: start;
+ }
+ @media (max-width: 650px) {
+ .receta-header { grid-template-columns: 1fr; }
+ .receta-cuerpo { grid-template-columns: 1fr; }
+ .receta-porciones-box { min-width: unset; }
+ }
+ .ingredientes-panel h3,
+ .pasos-panel h3 {
+ font-family: 'Oswald', sans-serif;
+ font-size: 0.7rem;
+ letter-spacing: 0.4em;
+ text-transform: uppercase;
+ color: var(--dorado);
+ margin-bottom: 1.5rem;
+ padding-bottom: 0.8rem;
+ border-bottom: 1px solid rgba(201,146,42,0.2);
+ }
+ .ingrediente-item {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 1rem;
+ padding: 0.6rem 0;
+ border-bottom: 1px solid rgba(245,237,224,0.06);
+ font-size: 0.88rem;
+ }
+ .ingrediente-nombre {
+ color: var(--crema-oscuro);
+ line-height: 1.4;
+ }
+ .ingrediente-cantidad {
+ font-family: 'Oswald', sans-serif;
+ font-size: 0.85rem;
+ color: var(--dorado-claro);
+ white-space: nowrap;
+ font-weight: 400;
+ }
+ /* ── PASOS ── */
+ .paso-item {
+ display: flex;
+ gap: 1.2rem;
+ margin-bottom: 1.8rem;
+ position: relative;
+ }
+ .paso-num {
+ font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: rgba(201,146,42,0.15);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 2.5rem;
+  text-align: right;
+ }
+ .paso-contenido { flex: 1; }
+ .paso-titulo {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--crema);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+ }
+ .paso-texto {
+  font-size: 0.9rem;
+  color: var(--crema-oscuro);
+  line-height: 1.8;
+ }
+ /* ── TEMPORIZADOR ── */
+ .timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  background: transparent;
+  border: 1px solid rgba(201,146,42,0.4);
+  color: var(--dorado);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+ }
+ .timer-btn:hover {
+  background: var(--dorado);
+  color: var(--negro);
+  border-color: var(--dorado);
+ }
+ .timer-btn.activo {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: white;
+ }
+ .timer-btn.completado {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: white;
+ }
+ 
+ .timer-icono { font-size: 0.85rem; }
+ /* ── NOTA FINAL RECETA ── */
+ .receta-nota {
+ margin-top: 2.5rem;
+ padding: 1.5rem;
+ background: rgba(201,146,42,0.04);
+ border-left: 3px solid var(--dorado);
+ font-size: 0.88rem;
+ line-height: 1.8;
+ color: var(--crema-oscuro);
+ font-style: italic;
+ }
+ .receta-nota strong {
+ font-style: normal;
+ color: var(--dorado-claro);
+ font-family: 'Oswald', sans-serif;
+ letter-spacing: 0.05em;
+ font-size: 0.8rem;
+ text-transform: uppercase;
+ }
+ /* ── SEPARADOR DECORATIVO ── */
+ .separador {
+ text-align: center;
+ padding: 3rem 0;
+  color: var(--dorado);
+  font-size: 1.5rem;
+  letter-spacing: 1.5rem;
+  opacity: 0.4;
+ }
+ /* ── TABLA COMPARATIVA ── */
+ .tabla-seccion {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+ }
+ .tabla-titulo {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--dorado);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 2rem;
+ }
+ table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+ }
+ th {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(201,146,42,0.3);
+  text-align: left;
+ }
+ td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(245,237,224,0.06);
+  color: var(--crema-oscuro);
+  vertical-align: top;
+  line-height: 1.5;
+ }
+ tr:hover td { background: rgba(201,146,42,0.03); }
+ td:first-child {
+  color: var(--crema);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+ }
+ /* ── PIE ── */
+ footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  border-top: 1px solid rgba(201,146,42,0.2);
+  margin-top: 4rem;
+ }
+ footer p {
+ font-family: 'Oswald', sans-serif;
+ font-size: 0.7rem;
+ letter-spacing: 0.3em;
+ text-transform: uppercase;
+ color: var(--gris);
+ }
+ footer .dorado { color: var(--dorado); }
+ /* ── ANIMACIONES ── */
+ @keyframes fadeUp {
+ from { opacity: 0; transform: translateY(20px); }
+ to   { opacity: 1; transform: translateY(0); }
+ }
+ .fade-in {
+ opacity: 0;
+ transform: translateY(30px);
+ transition: opacity 0.7s ease, transform 0.7s ease;
+ }
+ .fade-in.visible {
+ opacity: 1;
+ transform: translateY(0);
+ }
+/* ── SELECTOR DE IDIOMA ── */
+ .lang-switch {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 10;
+ }
+ .lang-btn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  background: transparent;
+  border: 1px solid rgba(245,237,224,0.3);
+  color: rgba(245,237,224,0.5);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: all 0.25s;
+ }
+ .lang-btn.activo {
+  border-color: var(--dorado);
+  color: var(--dorado);
+  background: rgba(201,146,42,0.08);
+ }
+.lang-btn:hover {
+ border-color: var(--dorado);
+ color: var(--dorado);
+ }
+ .lang-sep {
+ color: rgba(245,237,224,0.2);
+ font-size: 0.8rem;
+ }
+ /* ── BOTÓN DESCARGA PDF ── */
+ .pdf-btn-wrap {
+ margin-top: 1.5rem;
+ text-align: right;
+ }
+ .btn-pdf {
+ font-family: 'Oswald', sans-serif;
+ font-size: 0.75rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--negro);
+ background: var(--dorado);
+ border: none;
+ padding: 0.7rem 1.6rem;
+ cursor: pointer;
+ transition: all 0.25s ease;
+ font-weight: 600;
+ }
+.btn-pdf:hover {
+ background: var(--dorado-claro);
+ transform: translateY(-1px);
+ }
+ .btn-pdf:active {
+ transform: translateY(0);
+ }
+ /* ── INDICADOR NAV ──*/
+ .punto-rojo {
+ display: inline-block;
+ width: 6px; height: 6px;
+ border-radius: 50%;
+ background: var(--rojo);
+ margin-right: 6px;
+ vertical-align: middle;
+ }
+
+  </style>
+</head>
+<body>
+ <!-- ════════════════ HERO ════════════════ -->
+ <header class="hero" id="inicio">
+  <!-- SELECTOR DE IDIOMA -->
+  <div class="lang-switch">
+    <button id="btn-es" class="lang-btn activo" onclick="setLang('es')">ES</button>
+    <span class="lang-sep">|</span>
+    <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="hero-ornamento" data-es="Patrimonio Culinario de Cuba" data-en="Cuban Culinary Heritage">Patrimonio Culinario de Cuba</div>
+  <div class="hero-linea"></div>
+
+  <h1 data-es="Arroz<em>&amp; Frijoles</em>"
+    data-en="Rice<em>&amp; Beans</em>">
+    Arroz<em>&amp; Frijoles</em>
+  </h1>
+    
+
+  <p class="hero-sub" data-es="Tres recetas históricas de la cocina criolla cubana" data-en="Three historic recipes from Cuban Creole cuisine">Tres
+ recetas históricas de la cocina criolla cubana</p>
+  <div class="hero-banderas">
+    <div class="bandera-franja f1"></div>
+    <div class="bandera-franja f2"></div>
+    <div class="bandera-franja f3"></div>
+    <div class="bandera-franja f4"></div>
+    <div class="bandera-franja f5"></div>
+  </div>
+  <nav class="hero-nav">
+    <a href="#moros"    data-es="Moros y Cristianos"  data-en="Moros y Cristianos">Moros y Cristianos</a>
+    <a href="#criollos" data-es="Frijoles Criollos"   data-en="Creole Black Beans">Frijoles Criollos</a>
+    <a href="#congri"   data-es="Congrí Oriental"     data-en="Eastern Congrí">Congrí Oriental</a>
+  </nav>
+ </header>
+ <!-- ════════════════ INTRO ════════════════ -->
+ <section class="intro fade-in">
+  <div class="intro-numero">III</div>
+  <div class="intro-cita" data-es="&ldquo;El arroz con frijoles es el corazón de la mesa cubana, el plato que une a todas las regiones de la isla.&rdquo;"
+ data-en="&ldquo;Rice and beans are the heart of the Cuban table, the dish that unites every region of the island.&rdquo;">
+    "El arroz con frijoles es el corazón de la mesa cubana, el plato que une a todas las regiones de la isla."
+  </div>
+  <p data-es="Desde las casas habaneras del siglo XIX hasta los bohíos del Oriente, el arroz con frijoles ha sido el alimento central de la identidad
+ culinaria cubana. Cada región desarrolló su propia versión, con variantes que reflejan la rica mezcla de herencias española, africana y caribeña."
+     data-en="From Havana's 19th-century homes to the rural huts of the East, rice and beans have been the cornerstone of Cuban culinary identity.
+ Each region developed its own version, reflecting the rich blend of Spanish, African and Caribbean heritage.">
+    Desde las casas habaneras del siglo XIX hasta los bohíos del Oriente, el arroz con frijoles ha sido el alimento central de la identidad culinaria
+ cubana. Cada región desarrolló su propia versión, con variantes que reflejan la rica mezcla de herencias española, africana y caribeña.
+  </p>
+  <p data-es="Estas tres recetas están documentadas en recetarios históricos cubanos y representan el patrimonio gastronómico inmaterial de la
+ isla."
+     data-en="These three recipes are documented in historic Cuban cookbooks and represent the island's intangible gastronomic heritage.">
+    Estas tres recetas están documentadas en recetarios históricos cubanos y representan el patrimonio gastronómico inmaterial de la isla.
+  </p>
+ </section>
+ <div class="separador"> ✦✦✦
+ </div>
+ <!-- ════════════════ RECETA 1: MOROS Y CRISTIANOS ════════════════
+ -->
+ <section class="receta-seccion" id="moros">
+  <div class="receta-container">
+    <div class="receta-header fade-in">
+      <div>
+        <div class="receta-tag" data-es="Receta I — La Habana" data-en="Recipe I — Havana">Receta I — La Habana</div>
+        <h2 class="receta-titulo">Moros<br>y Cristianos</h2>
+        <p class="receta-subtitulo"
+           data-es="El clásico habanero donde todo se cocina junto"
+           data-en="The Havana classic where everything cooks together">
+          El clásico habanero donde todo se cocina junto
+        </p>
+        <p class="receta-origen"
+           data-es="El nombre alude a la convivencia histórica entre moros (frijoles negros) y cristianos (arroz blanco) durante la época colonial
+ española. El arroz se cocina directamente en el caldo negro, absorbiendo todo su sabor y color."
+           data-en="The name refers to the historic coexistence between Moors (black beans) and Christians (white rice) during Spanish colonial times.
+ The rice cooks directly in the black bean broth, absorbing all its flavor and color.">
+          El nombre alude a la convivencia histórica entre moros (frijoles negros) y cristianos (arroz blanco) durante la época colonial española. El arroz
+ se cocina directamente en el caldo negro, absorbiendo todo su sabor y color.
+        </p>
+      </div>
+      <div class="receta-porciones-box">
+        <span class="porciones-label" data-es="Porciones" data-en="Servings">Porciones</span>
+        <div class="porciones-controles">
+          <button class="btn-porcion" onclick="cambiarPorcion('moros', -1)">−</button>
+          <span class="porcion-num" id="moros-num">6</span>
+          <button class="btn-porcion" onclick="cambiarPorcion('moros', 1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="receta-cuerpo fade-in">
+      <div class="ingredientes-panel">
+        <h3 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h3>
+        <div id="moros-ingredientes"></div>
+      </div>
+      <div class="pasos-panel">
+        <h3 data-es="Preparación" data-en="Preparation">Preparación</h3>
+        <div id="moros-pasos"></div>
+      </div>
+    </div>
+    <div class="receta-nota fade-in"
+         data-es="<strong>Secreto cubano:</strong> La manteca de cerdo es el ingrediente más auténtico. El toque de azúcar equilibra la acidez del
+ vinagre. Muchas abuelas habaneras añaden un chorrito de vino seco al sofrito."
+         data-en="<strong>Cuban secret:</strong> Lard is the most authentic ingredient. The pinch of sugar balances the vinegar's acidity. Many Havana
+ grandmothers add a splash of dry white wine to the sofrito.">
+      <strong>Secreto cubano:</strong> La manteca de cerdo es el ingrediente más auténtico. El toque de azúcar equilibra la acidez del vinagre.
+ Muchas abuelas habaneras añaden un chorrito de vino seco al sofrito.
+    </div>
+    <div class="pdf-btn-wrap fade-in">
+      <button class="btn-pdf" onclick="descargarPDF('moros')"
+              data-es=" ↓ Descargar receta en PDF"
+              data-en=" ↓ Download recipe as PDF"> ↓ Descargar receta en PDF
+      </button>
+    </div>
+  </div>
+ </section>
+ <div class="separador"> ✦
+ </div>
+ <!-- ════════════════ RECETA 2: FRIJOLES CRIOLLOS ════════════════
+ -->
+ <section class="receta-seccion" id="criollos">
+  <div class="receta-container">
+    <div class="receta-header fade-in">
+      <div>
+        <div class="receta-tag" data-es="Receta II — Cocina Nacional" data-en="Recipe II — National Cuisine">Receta II — Cocina Nacional</div>
+        <h2 class="receta-titulo" data-es="Frijoles Negros<br>Criollos" data-en="Creole<br>Black Beans">Frijoles Negros<br>Criollos</h2>
+        <p class="receta-subtitulo"
+           data-es="Arroz y frijoles separados, unidos en el plato"
+           data-en="Rice and beans cooked apart, united on the plate">
+          Arroz y frijoles separados, unidos en el plato
+        </p>
+        <p class="receta-origen"
+           data-es="La versión más extendida en la mesa cotidiana cubana. Los frijoles se cocinan con sofrito de tomate y pimientos, y se sirven sobre
+ arroz blanco. Cada comensal mezcla a su gusto, según la tradición criolla del siglo XVIII."
+           data-en="The most widespread version on the everyday Cuban table. The beans are cooked with a tomato and pepper sofrito and served over
+ white rice. Each diner mixes to taste, following the 18th-century Creole tradition.">
+          La versión más extendida en la mesa cotidiana cubana. Los frijoles se cocinan con sofrito de tomate y pimientos, y se sirven sobre arroz
+ blanco. Cada comensal mezcla a su gusto, según la tradición criolla del siglo XVIII.
+        </p>
+      </div>
+      <div class="receta-porciones-box">
+        <span class="porciones-label" data-es="Porciones" data-en="Servings">Porciones</span>
+        <div class="porciones-controles">
+          <button class="btn-porcion" onclick="cambiarPorcion('criollos', -1)">−</button>
+          <span class="porcion-num" id="criollos-num">6</span>
+          <button class="btn-porcion" onclick="cambiarPorcion('criollos', 1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="receta-cuerpo fade-in">
+      <div class="ingredientes-panel">
+        <h3 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h3>
+        <div id="criollos-ingredientes"></div>
+      </div>
+      <div class="pasos-panel">
+        <h3 data-es="Preparación" data-en="Preparation">Preparación</h3>
+        <div id="criollos-pasos"></div>
+      </div>
+    </div>
+    <div class="receta-nota fade-in"
+         data-es="<strong>Tradición:</strong> En la mesa cubana tradicional los frijoles se sirven en tazón aparte. El sofrito con tomate es la base de la
+ cocina criolla cubana, herencia española con influencia africana del siglo XVIII."
+         data-en="<strong>Tradition:</strong> On the traditional Cuban table, beans are served in a separate bowl. The tomato sofrito is the foundation
+ of Cuban Creole cooking, a Spanish heritage with 18th-century African influence.">
+      <strong>Tradición:</strong> En la mesa cubana tradicional los frijoles se sirven en tazón aparte. El sofrito con tomate es la base de la cocina
+ criolla cubana, herencia española con influencia africana del siglo XVIII.
+    </div>
+    <div class="pdf-btn-wrap fade-in">
+      <button class="btn-pdf" onclick="descargarPDF('criollos')"
+              data-es=" ↓ Descargar receta en PDF"
+              data-en=" ↓ Download recipe as PDF"> ↓ Descargar receta en PDF
+      </button>
+    </div>
+  </div>
+ </section>
+ <div class="separador"> ✦
+ </div>
+ <!-- ════════════════ RECETA 3: CONGRÍ ORIENTAL ════════════════ -->
+ <section class="receta-seccion" id="congri">
+  <div class="receta-container">
+    <div class="receta-header fade-in">
+      <div>
+        <div class="receta-tag" data-es="Receta III — Santiago de Cuba" data-en="Recipe III — Santiago de Cuba">Receta III — Santiago de Cuba</div>
+        <h2 class="receta-titulo">Congrí<br>Oriental</h2>
+        <p class="receta-subtitulo"
+           data-es="La versión del Oriente cubano con frijoles colorados"
+           data-en="The Eastern Cuba version with red kidney beans">
+          La versión del Oriente cubano con frijoles colorados
+        </p>
+        <p class="receta-origen"
+           data-es='La palabra "congrí" viene del francés-haitiano <em>congo-riz</em> (frijol congo + arroz), traída a Cuba por inmigrantes haitianos en
+ los siglos XVIII y XIX asentados en la región oriental. El tocino frito y el ají cachucha son su sello inconfundible.'
+           data-en='The word "congrí" comes from Haitian French <em>congo-riz</em> (Congo bean + rice), brought to Cuba by Haitian immigrants in the
+ 18th and 19th centuries who settled in the eastern region. Fried bacon and sweet chili pepper are its unmistakable hallmark.'>
+          La palabra "congrí" viene del francés-haitiano <em>congo-riz</em> (frijol congo + arroz), traída a Cuba por inmigrantes haitianos en los siglos
+ XVIII y XIX asentados en la región oriental. El tocino frito y el ají cachucha son su sello inconfundible.
+        </p>
+      </div>
+      <div class="receta-porciones-box">
+        <span class="porciones-label" data-es="Porciones" data-en="Servings">Porciones</span>
+        <div class="porciones-controles">
+          <button class="btn-porcion" onclick="cambiarPorcion('congri', -1)">−</button>
+          <span class="porcion-num" id="congri-num">6</span>
+          <button class="btn-porcion" onclick="cambiarPorcion('congri', 1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="receta-cuerpo fade-in">
+      <div class="ingredientes-panel">
+        <h3 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h3>
+        <div id="congri-ingredientes"></div>
+      </div>
+      <div class="pasos-panel">
+        <h3 data-es="Preparación" data-en="Preparation">Preparación</h3>
+        <div id="congri-pasos"></div>
+      </div>
+    </div>
+    <div class="receta-nota fade-in"
+         data-es="<strong>Origen africano:</strong> El congrí tiene raíces en la tradición culinaria africana y haitiana. Es el plato más representativo de
+ la cocina oriental cubana y se sirve junto al cerdo asado en las festividades de fin de año."
+         data-en="<strong>African origin:</strong> Congrí has roots in African and Haitian culinary tradition. It is the most representative dish of Eastern
+ Cuban cuisine and is served alongside roast pork during year-end festivities.">
+      <strong>Origen africano:</strong> El congrí tiene raíces en la tradición culinaria africana y haitiana. Es el plato más representativo de la cocina
+ oriental cubana y se sirve junto al cerdo asado en las festividades de fin de año.
+    </div>
+    <div class="pdf-btn-wrap fade-in">
+      <button class="btn-pdf" onclick="descargarPDF('congri')"
+              data-es=" ↓ Descargar receta en PDF"
+              data-en=" ↓ Download recipe as PDF"> ↓ Descargar receta en PDF
+      </button>
+    </div>
+  </div>
+ </section>
+ <!-- ════════════════ TABLA COMPARATIVA ════════════════
+ -->
+ <div class="separador">✦✦✦
+ </div>
+ <section class="tabla-seccion fade-in">
+  <p class="tabla-titulo" data-es="Mapa Culinario — Las Tres Recetas" data-en="Culinary Map — The Three Recipes">Mapa Culinario — Las Tres
+ Recetas</p>
+  <table>
+    <thead>
+      <tr>
+        <th data-es="Receta"   data-en="Recipe">Receta</th>
+        <th data-es="Región"   data-en="Region">Región</th>
+        <th data-es="Frijol"   data-en="Bean">Frijol</th>
+        <th data-es="Técnica"  data-en="Technique">Técnica</th>
+        <th data-es="Ocasión"  data-en="Occasion">Ocasión</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Moros y Cristianos</td>
+        <td data-es="La Habana / Occidente"      data-en="Havana / West Cuba">La Habana / Occidente</td>
+        <td data-es="Negro"                      data-en="Black">Negro</td>
+        <td data-es="Arroz cocido en caldo negro" data-en="Rice cooked in black bean broth">Arroz cocido en caldo negro</td>
+        <td data-es="Fiestas y celebraciones"    data-en="Parties and celebrations">Fiestas y celebraciones</td>
+      </tr>
+      <tr>
+        <td data-es="Frijoles Criollos" data-en="Creole Black Beans">Frijoles Criollos</td>
+        <td data-es="Todo el país"      data-en="Nationwide">Todo el país</td>
+        <td data-es="Negro"             data-en="Black">Negro</td>
+        <td data-es="Frijoles como salsa aparte" data-en="Beans served as a sauce alongside">Frijoles como salsa aparte</td>
+        <td data-es="Mesa cotidiana"    data-en="Everyday table">Mesa cotidiana</td>
+      </tr>
+      <tr>
+        <td>Congrí Oriental</td>
+        <td data-es="Santiago / Oriente"          data-en="Santiago / East Cuba">Santiago / Oriente</td>
+        <td data-es="Colorado"                    data-en="Red kidney">Colorado</td>
+        <td data-es="Tocino frito + arroz integrado" data-en="Fried bacon + integrated rice">Tocino frito + arroz integrado</td>
+        <td data-es="Fin de año y festividades"   data-en="Year-end and festivities">Fin de año y festividades</td>
+      </tr>
+    </tbody>
+  </table>
+ </section>
+ <!-- ════════════════ PIE ════════════════ -->
+ <footer>
+  <p>
+    <span data-es="Patrimonio Culinario de" data-en="Culinary Heritage of">Patrimonio Culinario de</span>
+    <span class="dorado">Cuba</span> —
+    <span data-es="Recetas Criollas Históricas" data-en="Historic Creole Recipes">Recetas Criollas Históricas</span>
+  </p>
+  <p style="margin-top:0.8rem; font-size:0.6rem; opacity:0.4;">Siglos XVIII • XIX • XX</p>
+  <p style="margin-top:0.8rem; font-size:0.65rem; opacity:0.6;">
+    <span data-es="Diseño y Desarrollo" data-en="Design and development">Diseño y Desarrollo</span>
+    <span class="dorado">Yandyfea</span> —
+  </p>
+ </footer>
+  <!-- 
+════════════════
+ JAVASCRIPT 
+════════════════
+ -->
+  <script>
+     // ── IDIOMA ACTIVO ──
+ let LANG = 'es';
+ // ── BASE DE PORCIONES ──
+ const BASE = 6;
+ // ── DATOS DE RECETAS (bilingüe) ──
+ const RECETAS = {
+  moros: {
+    ingredientes: [
+      { es: 'Frijoles negros secos',        en: 'Dried black beans',            cant: 250,  unidad: 'g'       },
+      { es: 'Arroz blanco grano largo',     en: 'Long-grain white rice',        cant: 400,  unidad: 'g'       },
+      { es: 'Agua',                         en: 'Water',                        cant: 1.5,  unidad: 'L'       },
+      { es: 'Cebolla blanca mediana',       en: 'Medium white onion',           cant: 1,    unidad: 'unidad'  },
+      { es: 'Dientes de ajo',               en: 'Garlic cloves',                cant: 5,    unidad: 'dientes' },
+      { es: 'Pimiento verde',               en: 'Green bell pepper',            cant: 0.5,  unidad: 'unidad'  },
+      { es: 'Aceite o manteca de cerdo',    en: 'Oil or lard',                  cant: 4,    unidad: 'cdas'    },
+      { es: 'Hoja de laurel',               en: 'Bay leaf',                     cant: 1,    unidad: 'hoja'    },
+      { es: 'Comino molido',                en: 'Ground cumin',                 cant: 1,    unidad: 'cdita'   },
+      { es: 'Orégano seco',                 en: 'Dried oregano',                cant: 0.5,  unidad: 'cdita'   },
+      { es: 'Sal',                          en: 'Salt',                         cant: 2,    unidad: 'cditas'  },
+      { es: 'Azúcar (toque secreto)',       en: 'Sugar (secret touch)',         cant: 1,    unidad: 'cdita'   },
+      { es: 'Vinagre blanco',               en: 'White vinegar',                cant: 1,    unidad: 'cda'     },
+    ],
+    pasos: [
+      { es: 'Remojar los frijoles',   en: 'Soak the beans',
+        textoEs: 'Lavar bien los frijoles negros y dejarlos en remojo en abundante agua fría durante al menos 8 horas o toda la noche.',
+        textoEn: 'Wash the black beans thoroughly and soak them in plenty of cold water for at least 8 hours or overnight.',
+        tiempo: null },
+      { es: 'Cocinar los frijoles',   en: 'Cook the beans',
+        textoEs: 'Escurrir y cocinar en agua fresca con el laurel a fuego medio-alto. Una vez que hiervan, bajar el fuego y cocinar tapado hasta que estén muy tiernos pero enteros.',
+        textoEn: 'Drain and cook in fresh water with the bay leaf over medium-high heat. Once boiling, lower the heat and cook covered until very tender but still whole.',
+        tiempo: 5400 },
+      { es: 'Preparar el sofrito',    en: 'Prepare the sofrito',
+        textoEs: 'En una olla grande, calentar el aceite a fuego medio. Sofreír el pimiento verde, la cebolla y el ajo hasta que estén dorados y fragantes, unos 6-8 minutos.',
+        textoEn: 'In a large pot, heat the oil over medium heat. Sauté the green pepper, onion, and garlic until golden and fragrant, about 6-8 minutes.',
+        tiempo: 420 },
+      { es: 'Integrar frijoles',      en: 'Add the beans',
+        textoEs: 'Agregar los frijoles cocidos (con su caldo) al sofrito. Añadir comino, orégano, azúcar y vinagre. Probar y ajustar con sal.',
+        textoEn: 'Add the cooked beans (with their broth) to the sofrito. Add cumin, oregano, sugar, and vinegar. Taste and adjust with salt.',
+        tiempo: null },
+      { es: 'Agregar el arroz',       en: 'Add the rice',
+        textoEs: 'Incorporar el arroz lavado y escurrido. La proporción ideal es que el caldo de frijoles cubra el arroz unos 2 cm por encima. Si falta líquido, agregar agua caliente.',
+        textoEn: 'Add the washed and drained rice. The ideal is for the bean broth to cover the rice about 2 cm above. If short on liquid, add hot water.',
+        tiempo: null },
+      { es: 'Cocción del arroz',      en: 'Cook the rice',
+        textoEs: 'Llevar a hervor a fuego alto, revolver una sola vez, luego bajar el fuego al mínimo y tapar firmemente. Cocinar sin destapar hasta que el arroz absorba todo el líquido.',
+        textoEn: 'Bring to a boil over high heat, stir once, then reduce to the lowest heat and cover tightly. Cook without lifting the lid until the rice absorbs all the liquid.',
+        tiempo: 1200 },
+      { es: 'Reposar y servir',       en: 'Rest and serve',
+        textoEs: 'Retirar del fuego y dejar reposar tapado. El vapor interno termina la cocción. Esponjar con tenedor y servir inmediatamente.',
+        textoEn: 'Remove from heat and let rest covered. The internal steam finishes the cooking. Fluff with a fork and serve immediately.',
+        tiempo: 600 },
+    ]
+  },
+  criollos: {
+    ingredientes: [
+      { es: 'Frijoles negros secos',        en: 'Dried black beans',            cant: 300,  unidad: 'g'        },
+      { es: 'Arroz blanco grano largo',     en: 'Long-grain white rice',        cant: 400,  unidad: 'g'        },
+      { es: 'Agua para el arroz',           en: 'Water for the rice',           cant: 2,    unidad: 'L'        },
+      { es: 'Cebolla blanca',               en: 'White onion',                  cant: 1,    unidad: 'unidad'   },
+      { es: 'Dientes de ajo',               en: 'Garlic cloves',                cant: 6,    unidad: 'dientes'  },
+      { es: 'Pimiento rojo',                en: 'Red bell pepper',              cant: 1,    unidad: 'unidad'   },
+      { es: 'Pimiento verde',               en: 'Green bell pepper',            cant: 1,    unidad: 'unidad'   },
+      { es: 'Tomates maduros pelados',      en: 'Peeled ripe tomatoes',         cant: 3,    unidad: 'unidades'
+ },
+      { es: 'Aceite vegetal o manteca',     en: 'Vegetable oil or lard',        cant: 5,    unidad: 'cdas'     },
+      { es: 'Comino molido',                en: 'Ground cumin',                 cant: 1,    unidad: 'cdita'    },
+      { es: 'Pimienta negra molida',        en: 'Ground black pepper',          cant: 0.5,  unidad: 'cdita'    },
+      { es: 'Sal',                          en: 'Salt',                         cant: 2,    unidad: 'cditas'   },
+      { es: 'Hojas de laurel',              en: 'Bay leaves',                   cant: 2,    unidad: 'hojas'    },
+      { es: 'Vino seco blanco (opcional)',  en: 'Dry white wine (optional)',     cant: 60,   unidad: 'ml'       },
+    ],
+    pasos: [
+      { es: 'Cocinar frijoles',            en: 'Cook the beans',
+        textoEs: 'Remojar los frijoles negros desde la noche anterior. Al día siguiente, escurrir y cocinar en agua fresca con el laurel a fuego suave hasta que estén muy blandos. Reservar el caldo.',
+        textoEn: 'Soak the black beans overnight. The next day, drain and cook in fresh water with bay leaves over low heat until very soft. Reserve the broth.',
+        tiempo: 5400 },
+      { es: 'Sofrito criollo con tomate',  en: 'Creole tomato sofrito',
+        textoEs: 'En una cazuela de barro o caldero, calentar el aceite y sofreír cebolla, ajo, pimiento rojo y verde a fuego medio hasta dorar bien. Agregar los tomates y cocinar 10 minutos hasta que se deshagan.',
+        textoEn: 'In a clay pot or caldero, heat the oil and sauté onion, garlic, red and green pepper over medium heat until well browned. Add tomatoes and cook 10 minutes until they break down.',
+        tiempo: 900 },
+      { es: 'Guisar los frijoles',         en: 'Stew the beans',
+        textoEs: 'Verter los frijoles con su caldo al sofrito. Si se usa vino seco, agregarlo ahora. Condimentar con comino, pimienta y sal. Cocinar a fuego lento hasta que espese.',
+        textoEn: 'Pour the beans with their broth into the sofrito. If using dry wine, add it now. Season with cumin, pepper, and salt. Cook over low heat until thickened.',
+        tiempo: 1800 },
+      { es: 'Cocinar el arroz blanco',     en: 'Cook the white rice',
+        textoEs: 'En olla separada, hervir agua con sal. Agregar el arroz lavado, llevar a hervor, luego bajar al mínimo y tapar. Cocinar hasta absorber todo el líquido.',
+        textoEn: 'In a separate pot, boil salted water. Add washed rice, bring to a boil, then reduce to minimum and cover. Cook until all liquid is absorbed.',
+        tiempo: 1080 },
+      { es: 'Montar y servir',             en: 'Plate and serve',
+        textoEs: 'Servir el arroz blanco en plato hondo y verter los frijoles negros encima generosamente. Acompañar con tostones o plátanos maduros.',
+        textoEn: 'Serve white rice in a deep plate and pour the black beans generously on top. Accompany with tostones or ripe plantains.',
+        tiempo: null },
+    ]
+  },
+  congri: {
+    ingredientes: [
+      { es: 'Frijoles colorados secos',     en: 'Dried red kidney beans',       cant: 300,  unidad: 'g'        },
+      { es: 'Arroz blanco grano largo',     en: 'Long-grain white rice',        cant: 400,  unidad: 'g'        },
+      { es: 'Agua',                         en: 'Water',                        cant: 1.5,  unidad: 'L'        },
+      { es: 'Tocino o panceta de cerdo',    en: 'Bacon or pork belly',          cant: 150,  unidad: 'g'        },
+      { es: 'Cebolla blanca grande',        en: 'Large white onion',            cant: 1,    unidad: 'unidad'   },
+      { es: 'Dientes de ajo',               en: 'Garlic cloves',                cant: 6,    unidad: 'dientes'  },
+      { es: 'Pimiento verde grande',        en: 'Large green bell pepper',      cant: 1,    unidad: 'unidad'   },
+      { es: 'Tomates maduros pelados',      en: 'Peeled ripe tomatoes',         cant: 2,    unidad: 'unidades'
+ },
+      { es: 'Aceite vegetal o manteca',     en: 'Vegetable oil or lard',        cant: 3,    unidad: 'cdas'     },
+      { es: 'Comino molido',                en: 'Ground cumin',                 cant: 1.5,  unidad: 'cditas'   },
+      { es: 'Orégano seco',                 en: 'Dried oregano',                cant: 1,    unidad: 'cdita'    },
+      { es: 'Pimienta negra molida',        en: 'Ground black pepper',          cant: 0.5,  unidad: 'cdita'    },
+      { es: 'Hojas de laurel',              en: 'Bay leaves',                   cant: 2,    unidad: 'hojas'    },
+      { es: 'Sal',                          en: 'Salt',                         cant: 2,    unidad: 'cditas'   },
+      { es: 'Vino seco blanco',             en: 'Dry white wine',               cant: 60,   unidad: 'ml'       },
+      { es: 'Ají cachucha o ají dulce',     en: 'Sweet chili pepper',           cant: 1,    unidad: 'unidad'   },
+    ],
+    pasos: [
+      { es: 'Remojar y cocinar frijoles',   en: 'Soak and cook the beans',
+        textoEs: 'Remojar los frijoles en agua fría por 8 horas. Escurrir y cocinar en agua fresca con el laurel a fuego medio hasta que estén tiernos pero enteros. Reservar TODO el caldo.',
+        textoEn: 'Soak the beans in cold water for 8 hours. Drain and cook in fresh water with bay leaves over medium heat until tender but whole. Reserve ALL the broth.',
+        tiempo: 5400 },
+      { es: 'Freír el tocino',              en: 'Fry the bacon',
+        textoEs: 'En un caldero grande, freír el tocino en el aceite a fuego medio-alto hasta que esté dorado y crujiente y haya soltado su grasa. Retirar el tocino y reservar, dejando la grasa en el caldero.',
+        textoEn: 'In a large caldero, fry the bacon in the oil over medium-high heat until golden and crispy and the fat has rendered. Remove the bacon and set aside, leaving the fat in the pot.',
+        tiempo: 480 },
+      { es: 'Sofrito oriental',             en: 'Eastern sofrito',
+        textoEs: 'En la misma grasa del tocino, sofreír el ají cachucha, pimiento verde, cebolla y ajo a fuego medio hasta que estén dorados. Agregar los tomates y cocinar 10 minutos hasta que se forme una pasta.',
+        textoEn: 'In the same bacon fat, sauté the sweet chili, green pepper, onion, and garlic over medium heat until golden. Add tomatoes and cook 10 minutes until a paste forms.',
+        tiempo: 1080 },
+      { es: 'Incorporar frijoles y tocino', en: 'Add beans and bacon',
+        textoEs: 'Agregar el vino seco al sofrito y dejar evaporar 2 minutos. Incorporar los frijoles colorados con su caldo. Sazonar con comino, orégano, pimienta y sal. Devolver el tocino frito al caldero.',
+        textoEn: 'Add the dry wine to the sofrito and let it evaporate for 2 minutes. Add the red beans with their broth. Season with cumin, oregano, pepper, and salt. Return the fried bacon to the pot.',
+        tiempo: 120 },
+      { es: 'Agregar el arroz',             en: 'Add the rice',
+        textoEs: 'Agregar el arroz lavado y escurrido al caldero. El caldo debe cubrir el arroz unos 2 cm. Si falta líquido, añadir agua caliente. Mezclar suavemente una sola vez.',
+        textoEn: 'Add the washed and drained rice to the caldero. The broth should cover the rice about 2 cm. If short on liquid, add hot water. Stir gently just once.',
+        tiempo: null },
+      { es: 'Cocción a fuego lento',        en: 'Low heat cooking',
+        textoEs: 'Llevar a hervor fuerte a fuego alto. Cuando el líquido baje al nivel del arroz, bajar el fuego al mínimo absoluto y tapar el caldero herméticamente. Cocinar sin destapar.',
+        textoEn: 'Bring to a strong boil over high heat. When the liquid drops to the rice level, reduce to the absolute minimum and cover the caldero tightly. Cook without lifting the lid.',
+        tiempo: 1200 },
+      { es: 'Reposar y servir',             en: 'Rest and serve',
+        textoEs: 'Retirar del fuego y dejar reposar tapado 10 minutos. El vapor interno termina la cocción. Esponjar con tenedor y servir con cerdo asado o chicharrones.',
+        textoEn: 'Remove from heat and let rest covered for 10 minutes. The internal steam finishes the cooking. Fluff with a fork and serve with roast pork or chicharrones.',
+        tiempo: 600 },
+    ]
+  }
+ };
+// ── ESTADO ──
+ const porciones = { moros: 6, criollos: 6, congri: 6 };
+ const timers = {};
+ // ── FORMATEAR CANTIDAD ──
+ function formatCant(cant, porcionActual) {
+ const val = (cant / BASE) * porcionActual;
+ if (val === Math.floor(val)) return val.toString();
+ return Math.round(val * 10) / 10 + '';
+ }
+ // ── FORMATEAR TIEMPO ESTÁTICO ──
+ function formatTiempo(segundos) {
+ const m = Math.floor(segundos / 60);
+ const s = segundos % 60;
+ return m + ':' + String(s).padStart(2, '0') + ' min';
+ }
+ // ── FORMATEAR CUENTA REGRESIVA ──
+ function formatTiempoConteo(seg) {
+ const m = Math.floor(seg / 60);
+ const s = seg % 60;
+ return String(m).padStart(2, '00') + ':' + String(s).padStart(2, '00');
+ }
+ // ── RENDERIZAR RECETA ──
+ function renderReceta(id) {
+ const receta = RECETAS[id];
+ const p = porciones[id];
+  // Ingredientes
+  const divIng = document.getElementById(id + '-ingredientes');
+  divIng.innerHTML = receta.ingredientes.map((ing, i) => `
+    <div class="ingrediente-item">
+      <span class="ingrediente-nombre" id="${id}-ing-nom-${i}">${ing[LANG]}</span>
+      <span class="ingrediente-cantidad" id="${id}-ing-${i}">${formatCant(ing.cant, p)} ${ing.unidad}
+ </span>
+    </div>
+  `).join('');
+  // Pasos
+  const divPasos = document.getElementById(id + '-pasos');
+  const labelTimer  = LANG === 'es' ? '⏹ Cancelar' : '⏹ Cancel';
+  const labelListo  = LANG === 'es' ? '✓Listo'    : ' ✓ Done';
+  divPasos.innerHTML = receta.pasos.map((paso, i) => `
+    <div class="paso-item">
+      <span class="paso-num">${String(i + 1).padStart(2, '0')}</span>
+      <div class="paso-contenido">
+        <div class="paso-titulo">${paso[LANG]}</div>
+        <div class="paso-texto">${paso[LANG === 'es' ? 'textoEs' : 'textoEn']}</div>
+        ${paso.tiempo ? `
+        <button class="timer-btn" id="timer-btn-${id}-${i}"
+          onclick="toggleTimer('${id}', ${i}, ${paso.tiempo})">
+          <span class="timer-icono">
+ ⏱
+ </span>
+          <span id="timer-label-${id}-${i}">${formatTiempo(paso.tiempo)}</span>
+        </button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+ // ── CAMBIAR PORCIONES ──
+ function cambiarPorcion(id, delta) {
+  porciones[id] = Math.max(1, Math.min(20, porciones[id] + delta));
+  document.getElementById(id + '-num').textContent = porciones[id];
+  RECETAS[id].ingredientes.forEach((ing, i) => {
+    const el = document.getElementById(id + '-ing-' + i);
+    if (el) el.textContent = formatCant(ing.cant, porciones[id]) + ' ' + ing.unidad;
+  });
+ }
+ // ── TEMPORIZADORES ──
+ function toggleTimer(recetaId, pasoIdx, duracion) {
+  const key   = recetaId + '-' + pasoIdx;
+  const btn   = document.getElementById('timer-btn-'   + key);
+  const label = document.getElementById('timer-label-' + key);
+  if (timers[key]) {
+    clearInterval(timers[key].interval);
+    delete timers[key];
+    btn.className = 'timer-btn';
+    label.textContent = formatTiempo(duracion);
+    return;
+  }
+  let restante = duracion;
+  btn.className = 'timer-btn activo';
+  label.textContent = '⏹ ' + formatTiempoConteo(restante);
+  const interval = setInterval(() => {
+    restante--;
+    if (restante <= 0) {
+      clearInterval(interval);
+      delete timers[key];
+      btn.className = 'timer-btn completado';
+      label.textContent = LANG === 'es' ? ' ✓ Listo' : ' ✓ Done';
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    } else {
+      label.textContent = '⏹ ' + formatTiempoConteo(restante);
+    }
+  }, 1000);
+  timers[key] = { interval, duracion };
+ }
+ // ── SISTEMA DE IDIOMAS ──
+ function setLang(lang) {
+  LANG = lang;
+  // Botones activos
+  document.getElementById('btn-es').classList.toggle('activo', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('activo', lang === 'en');
+  // Cambiar todos los elementos con data-es / data-en
+  document.querySelectorAll('[data-es]').forEach(el => {
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+  // Re-renderizar las tres recetas con el nuevo idioma
+  ['moros', 'criollos', 'congri'].forEach(renderReceta);
+ }
+ // ── DESCARGAR PDF — OPCIÓN A (jsPDF texto) ──
+ function descargarPDF(id) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const receta = RECETAS[id];
+  const p = porciones[id];
+  const nombres = {
+    moros:    { es: 'Moros y Cristianos',       en: 'Moros y Cristianos'       },
+    criollos: { es: 'Frijoles Negros Criollos', en: 'Creole Black Beans'       },
+    congri:   { es: 'Congrí Oriental',           en: 'Eastern Congrí'           }
+  };
+  const regiones = {
+    moros:    { es: 'Receta I — La Habana',          en: 'Recipe I — Havana'          },
+    criollos: { es: 'Receta II — Cocina Nacional',   en: 'Recipe II — National Cuisine'},
+    congri:   { es: 'Receta III — Santiago de Cuba', en: 'Recipe III — Santiago de Cuba'}
+  };
+  const textos = {
+    es: { ingredientes: 'INGREDIENTES', preparacion: 'PREPARACIÓN', porciones: 'Porciones ajustadas', pie: 'Patrimonio Culinario de Cuba — Recetas Criollas Históricas', pagina: 'Página', de:
+ 'de' },
+    en: { ingredientes: 'INGREDIENTS',  preparacion: 'PREPARATION', porciones: 'Adjusted servings', 
+ pie: 'Cuban Culinary Heritage — Historic Creole Recipes',           pagina: 'Page',   de: 'of' }
+  };
+  const t = textos[LANG];
+  const margen = 18;
+  const anchoUtil = 210 - margen * 2;
+  let y = 20;
+  // Cabecera
+  doc.setFillColor(14, 11, 7);
+  doc.rect(0, 0, 210, 40, 'F');
+  doc.setTextColor(201, 146, 42);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.text(LANG === 'es' ? 'PATRIMONIO CULINARIO DE CUBA' : 'CUBAN CULINARY HERITAGE',
+ 105, 12, { align: 'center' });
+  doc.setTextColor(245, 237, 224);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.text(nombres[id][LANG], 105, 24, { align: 'center' });
+  doc.setTextColor(201, 146, 42);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.text(regiones[id][LANG].toUpperCase(), 105, 33, { align: 'center' });
+  y = 50;
+  // Línea dorada
+  doc.setDrawColor(201, 146, 42);
+  doc.setLineWidth(0.5);
+  doc.line(margen, y, 210 - margen, y);
+  y += 8;
+  // Porciones
+  doc.setFillColor(245, 237, 224);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(14, 11, 7);
+  doc.roundedRect(margen, y, anchoUtil, 9, 2, 2, 'F');
+  doc.text(`${t.porciones}: ${p}`, 105, y + 6, { align: 'center' });
+  y += 16;
+  // Ingredientes
+  doc.setTextColor(201, 146, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text(t.ingredientes, margen, y);
+  y += 2;
+  doc.setDrawColor(201, 146, 42);
+  doc.setLineWidth(0.3);
+  doc.line(margen, y, margen + 50, y);
+  y += 6;
+  receta.ingredientes.forEach((ing, i) => {
+    if (y > 270) { doc.addPage(); y = 20; }
+    const cantidad = formatCant(ing.cant, p) + ' ' + ing.unidad;
+    if (i % 2 === 0) {
+      doc.setFillColor(248, 244, 238);
+      doc.rect(margen, y - 4, anchoUtil, 7, 'F');
+    }
+    doc.setTextColor(50, 40, 30);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.text(ing[LANG], margen + 2, y);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(180, 100, 20);
+    doc.text(cantidad, 210 - margen - 2, y, { align: 'right' });
+    y += 7;
+  });
+  y += 6;
+  // Preparación
+  if (y > 250) { doc.addPage(); y = 20; }
+  doc.setDrawColor(201, 146, 42);
+  doc.setLineWidth(0.5);
+  doc.line(margen, y, 210 - margen, y);
+  y += 8;
+  doc.setTextColor(201, 146, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text(t.preparacion, margen, y);
+  y += 2;
+  doc.setLineWidth(0.3);
+  doc.line(margen, y, margen + 50, y);
+  y += 7;
+  receta.pasos.forEach((paso, i) => {
+    if (y > 260) { doc.addPage(); y = 20; }
+    doc.setFillColor(201, 146, 42);
+    doc.circle(margen + 4, y - 1, 3.5, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.text(String(i + 1), margen + 4, y + 0.8, { align: 'center' });
+    doc.setTextColor(30, 20, 10);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.text(paso[LANG].toUpperCase(), margen + 10, y);
+    if (paso.tiempo) {
+      const mins = Math.floor(paso.tiempo / 60);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(180, 100, 20);
+      doc.setFontSize(8);
+      doc.text(`${mins} min`, 210 - margen - 2, y, { align: 'right' });
+    }
+    y += 5;
+    const textoKey = LANG === 'es' ? 'textoEs' : 'textoEn';
+    doc.setTextColor(80, 65, 50);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    const lineas = doc.splitTextToSize(paso[textoKey], anchoUtil - 10);
+    lineas.forEach(linea => {
+      if (y > 275) { doc.addPage(); y = 20; }
+      doc.text(linea, margen + 10, y);
+      y += 5;
+    });
+    y += 4;
+  });
+  // Pie de página
+  const totalPags = doc.getNumberOfPages();
+  for (let i = 1; i <= totalPags; i++) {
+    doc.setPage(i);
+    doc.setDrawColor(201, 146, 42);
+    doc.setLineWidth(0.3);
+    doc.line(margen, 287, 210 - margen, 287);
+    doc.setTextColor(150, 130, 110);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.text(t.pie, 105, 292, { align: 'center' });
+    doc.text(`${t.pagina} ${i} ${t.de} ${totalPags}`, 210 - margen, 292, { align: 'right' });
+  }
+  doc.save(`receta-${id}-${p}-${LANG === 'es' ? 'porciones' : 'servings'}.pdf`);
+ }
+ // ── ANIMACIÓN SCROLL FADE IN ──
+ function initFadeIn() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+ }
+ // ── INICIALIZAR ──
+ document.addEventListener('DOMContentLoaded', () => {
+  renderReceta('moros');
+  renderReceta('criollos');
+  renderReceta('congri');
+  initFadeIn();
+});
+  </script>
+</body>
+</html>
